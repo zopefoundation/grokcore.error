@@ -7,6 +7,63 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+
+[project]
+name = "grokcore.error"
+version = "5.1.dev0"
+description = "Error reporting utility for Grok projects."
+license = "ZPL-2.1"
+classifiers = [
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Framework :: Zope :: 3",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Grok Team",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "grokcore.component",
+    "zope.component",
+    "zope.configuration",
+    "zope.error",
+    "zope.interface",
+    "zope.publisher",
+]
+keywords = [
+    "zope",
+    "zope3",
+    "grok",
+    "error",
+    "reporting",
+    "utility",
+]
+
+[project.optional-dependencies]
+test = [
+    "zope.testing",
+    "zope.testrunner >= 6.4",
+]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/grokcore.error"
+Issues = "https://github.com/zopefoundation/grokcore.error/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/grokcore.error/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["grokcore.error"]
@@ -29,3 +86,6 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
